@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Lab - NextGen Diagnostics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        /* BASE STYLES & VARIABLES (DARK MODE) */
+        :root {
+            --color-primary: #2563eb; /* Blue */
+            --color-secondary: #10b981; /* Green */
+            --color-dark-bg: #1a1a1a; /* Main Dark Background */
+            --color-card-bg: #242424; /* Card Background */
+            --color-light-text: #e0e0e0; /* Light Text */
+            --color-muted-text: #a0a0a0; /* Muted Gray Text */
+            --color-border: #333333; /* Dark Border */
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-light-text);
+            background-color: var(--color-dark-bg);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: white;
+        }
+        
+        section {
+            padding: 5rem 0;
+        }
+
+        /* UTILITY CLASSES */
+        .container {
+            max-width: 1300px; /* Slightly wider container */
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        .section-heading {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 4rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 2px solid transparent;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: #1e40af; 
+            border-color: #1e40af;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--color-card-bg);
+            color: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .text-primary { color: var(--color-primary); }
+        .text-secondary { color: var(--color-secondary); }
+        
+        /* HEADER & NAVIGATION */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(26, 26, 26, 0.95); /* Semi-transparent dark */
+            border-bottom: 1px solid var(--color-border);
+            transition: all 0.3s ease;
+        }
+
+        .header-scrolled {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            background-color: var(--color-dark-bg);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 5rem; /* Increased height */
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            color: var(--color-secondary); /* Use green for logo icon */
+            margin-right: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: none; 
+        }
+
+        .nav-links a {
+            margin-left: 2rem;
+            color: var(--color-light-text);
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s ease, transform 0.2s ease;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background-color: var(--color-primary);
+            transition: width 0.3s ease-out, left 0.3s ease-out;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .hamburger {
+            display: block; 
+            font-size: 1.5rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: white;
+        }
+
+        .mobile-menu {
+            position: absolute;
+            top: 5rem;
+            left: 0;
+            width: 100%;
+            background-color: var(--color-card-bg);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth cubic animation */
+            z-index: 999;
+        }
+
+        .mobile-menu.open {
+            max-height: 500px; 
+        }
+
+        .mobile-menu a, .mobile-menu button {
+            display: block;
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            color: var(--color-light-text);
+            font-weight: 500;
+            border-bottom: 1px solid var(--color-border);
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu a:hover, .mobile-menu button:hover {
+             background-color: #333333;
+             color: var(--color-primary);
+        }
+        
+        /* MEDIA QUERIES for Tablet and Desktop */
+        @media (min-width: 1024px) {
+            .nav-links {
+                display: flex;
+                align-items: center;
+            }
+            .hamburger {
+                display: none;
+            }
+        }
+        
+        /* HERO SECTION - ASYMMETRICAL */
+        .hero-section {
+            background: linear-gradient(135deg, var(--color-dark-bg) 0%, #111 100%);
+            padding: 8rem 0 6rem 0;
+            margin-top: 5rem;
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        @media (min-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 3fr 2fr;
+                text-align: left;
+            }
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero-text p {
+            color: var(--color-muted-text);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-image-card {
+            background-color: var(--color-card-bg);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+        
+        .hero-image-card img {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            border-radius: 0.75rem;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+        
+        .hero-image-card img:hover {
+            opacity: 1;
+        }
+        
+        /* WHY CHOOSE US / FEATURES SECTION - Card Focus */
+        .features-section {
+            background-color: #111;
+        }
+
+        .features-grid {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(1, 1fr);
+        }
+
+        @media (min-width: 768px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .feature-card {
+            background: var(--color-card-bg);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            border-bottom: 3px solid var(--color-border);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-bottom: 3px solid var(--color-primary);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+            display: block;
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+        }
+
+        .feature-card h3 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-card p {
+            color: var(--color-muted-text);
+        }
+        
+        /* SERVICES / TESTS SECTION - Hover Glow */
+        .services-section {
+            background-color: var(--color-dark-bg);
+        }
+        
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--color-muted-text);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            margin: 0 0.5rem;
+        }
+
+        .tab-btn:hover {
+            color: white;
+        }
+
+        .tab-btn.active {
+            color: white;
+            border-bottom: 3px solid var(--color-primary);
+            text-shadow: 0 0 5px rgba(37, 99, 235, 0.7);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+        
+        .test-grid {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(1, 1fr);
+        }
+
+        @media (min-width: 768px) {
+            .test-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1200px) {
+            .test-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .test-card {
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .test-card:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.5), 0 0 5px var(--color-primary) inset;
+        }
+
+        .test-card i {
+            color: var(--color-primary);
+            font-size: 1.8rem;
+            margin-right: 0.75rem;
+        }
+
+        .test-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .test-header h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .test-card p {
+            color: var(--color-muted-text);
+            font-size: 0.95rem;
+            flex-grow: 1; /* Pushes price and button down */
+        }
+
+        .test-price {
+            margin: 1rem 0;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+        }
+        
+        .test-price .strikethrough {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #6b7280; /* gray-400 */
+            text-decoration: line-through;
+            margin-left: 0.5rem;
+        }
+        
+        /* BOOKING SECTION - Minimalist Form */
+        .booking-section {
+            padding: 4rem 0;
+            background: var(--color-card-bg);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .booking-content {
+            display: grid;
+            gap: 3rem;
+            grid-template-columns: repeat(1, 1fr);
+        }
+        
+        @media (min-width: 1024px) {
+            .booking-content {
+                grid-template-columns: 2fr 3fr; /* Text on left, Form larger on right */
+                align-items: flex-start;
+            }
+        }
+
+        .booking-info h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .booking-info p {
+             color: var(--color-muted-text);
+        }
+
+        .booking-form-card {
+            background-color: var(--color-dark-bg);
+            padding: 2.5rem;
+            border-radius: 1rem;
+            border: 2px solid var(--color-primary);
+            box-shadow: 0 0 25px rgba(37, 99, 235, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--color-light-text);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: #333333;
+            border: 1px solid #555555;
+            border-radius: 0.5rem;
+            font-family: var(--font-body);
+            color: white;
+            transition: border-color 0.2s ease;
+        }
+        
+        /* Change placeholder color for better visibility in dark mode */
+        ::placeholder { 
+          color: #777777;
+          opacity: 1; 
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 1px var(--color-primary);
+        }
+
+        .form-validation-error {
+            color: #ef4444; 
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        
+        /* TESTIMONIALS SECTION */
+        .testimonials-section {
+            background-color: #111;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(1, 1fr);
+        }
+
+        @media (min-width: 768px) {
+            .testimonial-grid {
+                grid-template-columns: repeat(3, 1fr); /* Three cards in a row */
+            }
+        }
+
+        .testimonial-card {
+            background-color: var(--color-card-bg);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border-left: 5px solid var(--color-secondary);
+            transition: transform 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: scale(1.02);
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: var(--color-light-text);
+            font-size: 0.95rem;
+        }
+
+        .patient-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .patient-avatar {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background-color: var(--color-primary); 
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-right: 1rem;
+        }
+        
+        .patient-details h5 {
+            font-weight: 600;
+            margin: 0;
+            color: white;
+        }
+        
+        .patient-details span {
+            font-size: 0.85rem;
+            color: var(--color-muted-text);
+        }
+        
+        /* LOCATION SECTION */
+        .location-section {
+            background-color: var(--color-dark-bg);
+        }
+        
+        .location-content {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: repeat(1, 1fr);
+        }
+        
+        @media (min-width: 1024px) {
+            .location-content {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+        
+        .map-container {
+            height: 450px;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 2px solid var(--color-border);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .contact-info-card {
+            padding: 2rem;
+            background-color: var(--color-card-bg);
+            border-radius: 0.75rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .contact-info-card h3 {
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.2rem;
+        }
+        
+        .contact-item i {
+            color: var(--color-primary);
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            width: 1.5rem; 
+            text-align: center;
+        }
+        
+        .contact-item p {
+            margin: 0;
+            color: var(--color-light-text);
+        }
+        
+        /* FAQ SECTION */
+        .faq-section {
+            background-color: #111;
+        }
+
+        .accordion-item {
+            background-color: var(--color-card-bg);
+            border-radius: 0.5rem;
+            margin-bottom: 0.75rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--color-border);
+        }
+
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: white;
+            transition: background-color 0.2s ease;
+        }
+        
+        .accordion-item.open .accordion-header {
+            background-color: #333333;
+            color: var(--color-primary);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .accordion-icon {
+            font-size: 1.25rem;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-content {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+
+        .accordion-content p {
+            padding: 0.5rem 0 1.5rem 0;
+            color: var(--color-muted-text);
+        }
+
+        .accordion-item.open .accordion-content {
+            max-height: 200px; 
+            transition: max-height 0.6s ease-in;
+        }
+
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+            color: var(--color-primary);
+        }
+        
+        /* FOOTER */
+        .footer {
+            background-color: var(--color-dark-bg);
+            color: var(--color-muted-text);
+            padding: 3rem 0 1rem 0;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .footer-grid {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: repeat(1, 1fr);
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #333333; 
+        }
+        
+        @media (min-width: 640px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .footer h4 {
+            color: white;
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo {
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .social-links a {
+            color: var(--color-muted-text);
+            font-size: 1.6rem;
+            margin-right: 1rem;
+            transition: color 0.2s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .footer ul {
+            list-style: none;
+        }
+
+        .footer ul li a {
+            color: var(--color-muted-text);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer ul li a:hover {
+            color: var(--color-primary);
+            transform: translateX(5px);
+        }
+        
+        .footer-contact p {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1rem;
+            font-size: 0.85rem;
+            color: #555555;
+        }
+        
+        /* WHATSAPP FLOATING BUTTON */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 4rem;
+            height: 4rem;
+            border-radius: 50%;
+            background-color: #25d366; 
+            color: white;
+            font-size: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.6);
+            z-index: 900;
+            text-decoration: none;
+            animation: pulse-whatsapp 2s infinite;
+        }
+
+        @keyframes pulse-whatsapp {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header id="header" class="header">
+        <div class="container">
+            <div class="nav-content">
+                <a href="#home" class="logo">
+                    <i class="fas fa-flask"></i>Technical<span class="text-primary">Lab</span>
+                </a>
+                
+                <nav class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#features">Why Us</a>
+                    <a href="#services">Tests & Pricing</a>
+                    <a href="#booking">Book Slot</a>
+                    <a href="#location">Location</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#footer">Contact</a>
+                </nav>
+
+                <button class="hamburger" id="hamburger-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="#home">Home</a>
+            <a href="#features">Why Us</a>
+            <a href="#services">Tests & Pricing</a>
+            <a href="#booking">Book Slot</a>
+            <a href="#location">Location</a>
+            <a href="#faq">FAQ</a>
+            <a href="#footer">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero-section">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <h1>Precision Diagnostics for Better <span class="text-primary">Health Outcomes</span></h1>
+                    <p>Experience the next generation of lab testing. Reliable results, professional home collection, and instant reports, all built on trust and advanced technology.</p>
+                    <div class="hero-cta-group">
+                        <a href="#services" class="btn btn-secondary" style="margin-top: 5px;">Explore Tests</a>
+                        <br>
+                        <a href="#booking" class="btn btn-primary">Book Appointment</a>
+                    </div>
+                </div>
+                
+                <div class="hero-image-card">
+                    <img src="https://picsum.photos/500/350?science-lab" alt="Modern laboratory equipment">
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features-section">
+            <div class="container">
+                <h2 class="section-heading"><span class="text-secondary">Our Edge</span> in Diagnostics</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-award"></i>
+                        <h3>NABL Certified Accuracy</h3>
+                        <p>Our lab maintains rigorous NABL standards, ensuring highly reliable and validated results.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Rapid Reports</h3>
+                        <p>Get essential reports emailed to you fast, often within 12 hours of sample collection.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-home"></i>
+                        <h3>Doorstep Collection</h3>
+                        <p>Book a slot and our expert phlebotomists will visit you for comfortable, safe collection.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-rupee-sign"></i>
+                        <h3>Transparent Pricing</h3>
+                        <p>No hidden costs. Affordable packages and clear pricing for every test we offer.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Digital Portal</h3>
+                        <p>Secure online access to your complete health history and easy booking management.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Bio-Safety Protocols</h3>
+                        <p>We adhere to strict hygiene and bio-safety measures for the protection of all patients.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services-section">
+            <div class="container">
+                <h2 class="section-heading">Comprehensive <span class="text-primary">Tests & Packages</span></h2>
+                
+                <nav class="tabs-nav">
+                    <button class="tab-btn active" data-tab="blood">Blood Tests</button>
+                    <button class="tab-btn" data-tab="urine">Urine Tests</button>
+                    <button class="tab-btn" data-tab="other">Special Tests</button>
+                    <button class="tab-btn" data-tab="packages">Health Packages</button>
+                </nav>
+
+                <div id="blood" class="tab-content active">
+                    <div class="test-grid">
+                        <div class="test-card">
+                            <div>
+                                <div class="test-header">
+                                    <i class="fas fa-tint"></i>
+                                    <h4>Complete Blood Count (CBC)</h4>
+                                </div>
+                                <p>Essential screening for anemia, infections, and general health checkup.</p>
+                            </div>
+                            <div class="card-footer">
+                                <p class="test-price">₹499 <span class="strikethrough">₹700</span></p>
+                                <button class="btn btn-primary book-test-btn" data-test="Complete Blood Count (CBC)" style="padding: 0.5rem 1rem;">Book Now</button>
+                            </div>
+                        </div>
+                        <div class="test-card">
+                            <div>
+                                <div class="test-header">
+                                    <i class="fas fa-flask"></i>
+                                    <h4>Comprehensive Metabolic Panel</h4>
+                                </div>
+                                <p>Measures kidney, liver, blood sugar, and fluid balance (14 parameters).</p>
+                            </div>
+                            <div class="card-footer">
+                                <p class="test-price">₹1050</p>
+                                <button class="btn btn-primary book-test-btn" data-test="Comprehensive Metabolic Panel" style="padding: 0.5rem 1rem;">Book Now</button>
+                            </div>
+                        </div>
+                        <div class="test-card">
+                            <div>
+                                <div class="test-header">
+                                    <i class="fas fa-heartbeat"></i>
+                                    <h4>Lipid Profile (Cholesterol)</h4>
+                                </div>
+                                <p>Key indicators for cardiovascular health and risk assessment.</p>
+                            </div>
+                            <div class="card-footer">
+                                <p class="test-price">₹850 <span class="strikethrough">₹1100</span></p>
+                                <button class="btn btn-primary book-test-btn" data-test="Lipid Profile (Cholesterol)" style="padding: 0.5rem 1rem;">Book Now</button>
+                            </div>
+                        </div>
+                        <div class="test-card">
+                            <div>
+                                <div class="test-header">
+                                    <i class="fas fa-microscope"></i>
+                                    <h4>Liver Function Test (LFT)</h4>
+                                </div>
+                                <p>Assessment of liver health, function, and detection of liver diseases.</p>
+                            </div>
+                            <div class="card-footer">
+                                <p class="test-price">₹750</p>
+                                <button class="btn btn-primary book-test-btn" data-test="Liver Function Test (LFT)" style="padding: 0.5rem 1rem;">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="urine" class="tab-content">
+                    <div class="test-grid">
+                         <div class="test-card">
+                            <div>
+                                <div class="test-header">
+                                    <i class="fas fa-toilet"></i>
+                                    <h4>Routine Urine Examination</h4>
+                                </div>
+                                <p>Basic analysis for diabetes, UTI, and kidney function screening.</p>
+                            </div>
+                            <div class="card-footer">
+                                <p class="test-price">₹250</p>
+                                <button class="btn btn-primary book-test-btn" data-test="Routine Urine Examination" style="padding: 0.5rem 1rem;">Book Now</button>
+                            </div>
+                        </div>
+                        <div class="test-card">
+                            <div>
+                                <div class="test-header">
+                                    <i class="fas fa-prescription-bottle"></i>
+                                    <h4>Urine Culture & Sensitivity</h4>
+                                </div>
+                                <p>Identifies pathogens causing UTIs and determines effective antibiotics.</p>
+                            </div>
+                            <div class="card-footer">
+                                <p class="test-price">₹550 <span class="strikethrough">₹750</span></p>
+                                <button class="btn btn-primary book-test-btn" data-test="Urine Culture & Sensitivity" style="padding: 0.5rem 1rem;">Book Now</button>
+                            </div>
+                        </div>
+                        <div class="test-card">
+                            <div>
+                                <div class="test-header">
+                                    <i class="fas fa-vials"></i>
+                                    <h4>Urine Microalbumin</h4>
+                                </div>
+                                <p>Early detection of kidney damage, especially important for diabetics.</p>
+                            </div>
+                            <div class="card-footer">
+                                <p class="test-price">₹400</p>
+                                <button class="btn btn-primary book-test-btn" data-test="Urine Microalbumin" style="padding: 0.5rem 1rem;">Book Now</button>
+                            </div>
+                        </div>
+                        <div class="test-card">
+                            <div>
+                                <div class="test-header">
+                                    <i class="fas fa-lungs-virus"></i>
+                                    <h4>24-Hour Urine Volume</h4>
+                                </div>
+                                <p>Used to calculate protein and creatinine clearance for precise kidney assessment.</p>
+                            </div>
+                            <div class="card-footer">
+                                <p class="test-price">₹350</p>
+                                <button class="btn btn-primary book-test-btn" data-test="24-Hour Urine Volume" style="padding: 0.5rem 1rem;">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="other" class="tab-content">
+                    <div class="test-grid">
+                        <div class="test-card">
+                            <div>
+                                <div class="test-header">
+                                    <i class="fas fa-dna"></i>
+                                    <h4>Vitamin D Total (25-OH)</h4>
+                                </div>
+                                <p>Crucial test to monitor bone health and immune system status.</p>
+                            </div>
+                            <div class="card-footer">
+                                <p class="test-price">₹1200</p>
+                                <button class="btn btn-primary book-test-btn" data-test="Vitamin D Total (25-OH)" style="padding: 0.5rem 1rem;">Book Now</button>
+                            </div>
+                        </div>
+                        <div class="test-card">
+                            <div>
+                                <div class="test-header">
+                                    <i class="fas fa-virus"></i>
+                                    <h4>Dengue Serology (Combo)</h4>
+                                </div>
+                                <p>Fast detection of Dengue virus and recent infection antibodies (NS1 & IgM).</p>
+                            </div>
+                            <div class="card-footer">
+                                <p class="test-price">₹950 <span class="strikethrough">₹1200</span></p>
+                                <button class="btn btn-primary book-test-btn" data-test="Dengue Serology (Combo)" style="padding: 0.5rem 1rem;">Book Now</button>
+                            </div>
+                        </div>
+                        <div class="test-card">
+                            <div>
+                                <div class="test-header">
+                                    <i class="fas fa-child"></i>
+                                    <h4>HbA1c (Glycosylated Hb)</h4>
+                                </div>
+                                <p>A 3-month average blood sugar level for diabetic monitoring.</p>
+                            </div>
+                            <div class="card-footer">
+                                <p class="test-price">₹650</p>
+                                <button class="btn btn-primary book-test-btn" data-test="HbA1c (Glycosylated Hb)" style="padding: 0.5rem 1rem;">Book Now</button>
+                            </div>
+                        </div>
+                        <div class="test-card">
+                            <div>
+                                <div class="test-header">
+                                    <i class="fas fa-syringe"></i>
+                                    <h4>Iron Profile Total</h4>
+                                </div>
+                                <p>Diagnosis of iron deficiency, anemia, or iron overload conditions.</p>
+                            </div>
+                            <div class="card-footer">
+                                <p class="test-price">₹1100</p>
+                                <button class="btn btn-primary book-test-btn" data-test="Iron Profile Total" style="padding: 0.5rem 1rem;">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="packages" class="tab-content">
+                    <div class="test-grid">
+                        <div class="test-card">
+                            <div>
+                                <div class="test-header">
+                                    <i class="fas fa-user-check"></i>
+                                    <h4>Essential Health Checkup</h4>
+                                </div>
+                                <p>Includes 35 Tests: CBC, Liver, Kidney, Blood Sugar, and Thyroid Screen.</p>
+                            </div>
+                            <div class="card-footer">
+                                <p class="test-price">₹1799 <span class="strikethrough">₹3000</span></p>
+                                <button class="btn btn-primary book-test-btn" data-test="Essential Health Checkup Package" style="padding: 0.5rem 1rem;">Book Now</button>
+                            </div>
+                        </div>
+                        <div class="test-card">
+                            <div>
+                                <div class="test-header">
+                                    <i class="fas fa-heart-medical"></i>
+                                    <h4>Senior Citizen Panel (70+ Tests)</h4>
+                                </div>
+                                <p>Comprehensive check including Bone Health, Cardiac Markers, and Vitamins.</p>
+                            </div>
+                            <div class="card-footer">
+                                <p class="test-price">₹3999 <span class="strikethrough">₹6000</span></p>
+                                <button class="btn btn-primary book-test-btn" data-test="Senior Citizen Panel Package" style="padding: 0.5rem 1rem;">Book Now</button>
+                            </div>
+                        </div>
+                        <div class="test-card">
+                            <div>
+                                <div class="test-header">
+                                    <i class="fas fa-shield-virus"></i>
+                                    <h4>Full Body Profile</h4>
+                                </div>
+                                <p>Total health assessment with 90+ parameters including all major systems.</p>
+                            </div>
+                            <div class="card-footer">
+                                <p class="test-price">₹4999 <span class="strikethrough">₹8000</span></p>
+                                <button class="btn btn-primary book-test-btn" data-test="Full Body Profile Package" style="padding: 0.5rem 1rem;">Book Now</button>
+                            </div>
+                        </div>
+                         <div class="test-card">
+                            <div>
+                                <div class="test-header">
+                                    <i class="fas fa-venus-mars"></i>
+                                    <h4>PCOS / PCOD Hormone Panel</h4>
+                                </div>
+                                <p>Targeted hormone testing for comprehensive diagnosis of PCOD/PCOS.</p>
+                            </div>
+                            <div class="card-footer">
+                                <p class="test-price">₹2500</p>
+                                <button class="btn btn-primary book-test-btn" data-test="PCOS / PCOD Hormone Panel" style="padding: 0.5rem 1rem;">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="booking" class="booking-section">
+            <div class="container">
+                <div class="booking-content">
+                    <div class="booking-info">
+                        <h2>Secure Your <span class="text-primary">Home Collection</span> Appointment</h2>
+                        <p>Our dedicated team of certified phlebotomists is ready to serve you. Book your slot in less than 60 seconds and confirm instantly via WhatsApp. Your health is our priority.</p>
+                        <ul style="list-style: none; margin-top: 1.5rem; padding-left: 0;">
+                            <li style="margin-bottom: 0.75rem; color: var(--color-light-text);"><i class="fas fa-check-circle text-secondary" style="margin-right: 0.5rem;"></i> NABL Accredited Assurance</li>
+                            <li style="margin-bottom: 0.75rem; color: var(--color-light-text);"><i class="fas fa-check-circle text-secondary" style="margin-right: 0.5rem;"></i> Free Home Sample Collection</li>
+                            <li style="margin-bottom: 0.75rem; color: var(--color-light-text);"><i class="fas fa-check-circle text-secondary" style="margin-right: 0.5rem;"></i> WhatsApp Confirmation & Tracking</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="booking-form-card">
+                        <form id="booking-form">
+                            <h3 style="color: white; margin-bottom: 1.5rem;">Appointment Details</h3>
+                            
+                            <div class="form-group">
+                                <label for="test-selection">Test/Package <span style="color:red;">*</span></label>
+                                <select id="test-selection" name="test-selection" required>
+                                    <option value="" disabled selected>Select a Test or Package</option>
+                                    <optgroup label="Popular Tests">
+                                        <option value="Complete Blood Count (CBC)">Complete Blood Count (CBC)</option>
+                                        <option value="Thyroid Profile (T3, T4, TSH)">Thyroid Profile (T3, T4, TSH)</option>
+                                        <option value="Full Body Profile Package">Full Body Profile Package</option>
+                                    </optgroup>
+                                    <option value="Other/Custom Test">Other/Custom Test</option>
+                                </select>
+                                <div class="form-validation-error">Please select a test.</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="full-name">Full Name <span style="color:red;">*</span></label>
+                                <input type="text" id="full-name" name="full-name" required placeholder="Your full name">
+                                <div class="form-validation-error">Please enter your full name.</div>
+                            </div>
+                            
+                            <div class="form-group" style="display: flex; gap: 1rem;">
+                                <div style="flex: 1;">
+                                    <label for="phone-number">Phone Number <span style="color:red;">*</span></label>
+                                    <input type="tel" id="phone-number" name="phone-number" required placeholder="10 digit number">
+                                    <div class="form-validation-error">Please enter a valid 10-digit number.</div>
+                                </div>
+                                <div style="flex: 1;">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email" placeholder="email@example.com">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group" style="display: flex; gap: 1rem;">
+                                <div style="flex: 1;">
+                                    <label for="preferred-date">Date <span style="color:red;">*</span></label>
+                                    <input type="date" id="preferred-date" name="preferred-date" required>
+                                    <div class="form-validation-error">Please select a future date.</div>
+                                </div>
+                                <div style="flex: 1;">
+                                    <label for="preferred-time">Time Slot <span style="color:red;">*</span></label>
+                                    <select id="preferred-time" name="preferred-time" required>
+                                        <option value="" disabled selected>Select Time</option>
+                                        <option value="7:00 AM - 9:00 AM">7:00 AM - 9:00 AM (Fasting)</option>
+                                        <option value="9:00 AM - 11:00 AM">9:00 AM - 11:00 AM</option>
+                                        <option value="11:00 AM - 1:00 PM">11:00 AM - 1:00 PM</option>
+                                        <option value="3:00 PM - 5:00 PM">3:00 PM - 5:00 PM</option>
+                                    </select>
+                                    <div class="form-validation-error">Please select a time slot.</div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="address">Full Collection Address <span style="color:red;">*</span></label>
+                                <textarea id="address" name="address" rows="3" required placeholder="H.No, Street, Landmark, City/Area, Pincode"></textarea>
+                                <div class="form-validation-error">Please enter the full address.</div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem; font-size: 1.1rem;">
+                                <i class="fab fa-whatsapp" style="margin-right: 0.5rem;"></i> Send Booking to WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials-section">
+            <div class="container">
+                <h2 class="section-heading">Hear From Our <span class="text-secondary">Happy Patients</span></h2>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <p>"Booking was seamless, and the technician was prompt and very skilled. I received my comprehensive health package results faster than expected. Technical Lab sets a high standard for convenience."</p>
+                        <div class="patient-info">
+                            <div class="patient-avatar">P.R.</div>
+                            <div class="patient-details">
+                                <h5>Preeti Ranganath</h5>
+                                <span>Kharadi, Comprehensive Wellness Package</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"Excellent customer service! I had a query about fasting, and their chat support clarified everything instantly. The dark mode website design is also very easy on the eyes."</p>
+                        <div class="patient-info">
+                            <div class="patient-avatar">S.M.</div>
+                            <div class="patient-details">
+                                <h5>Sameer Menon</h5>
+                                <span>Viman Nagar, Lipid Profile</span>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="testimonial-card">
+                        <p>"The best part was the free expert consultation. It helped me understand my HbA1c readings clearly. Highly professional and genuinely patient-focused service."</p>
+                        <div class="patient-info">
+                            <div class="patient-avatar">A.K.</div>
+                            <div class="patient-details">
+                                <h5>Anjali Kapoor</h5>
+                                <span>Aundh, Advanced Diabetic Panel</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="location" class="location-section">
+            <div class="container">
+                <h2 class="section-heading">Our <span class="text-primary">Certified Lab</span> Location</h2>
+                <div class="location-content">
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.176235123985!2d73.8567!3d18.5204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c06f0e7a2b9f%3A0x7d28c312781a7d65!2sPune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1634567890123!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                    <div class="contact-info-card">
+                        <h3>Visit or Call Us</h3>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>Unit 401, Tech Park, Koregaon Road, Pune - 411001, Maharashtra, India</p>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <p>+91 98765 43210 (24/7 Support)</p>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <p>support@technicallab.in</p>
+                        </div>
+                        <a href="https://maps.app.goo.gl/YourActualLocationLink" target="_blank" class="btn btn-secondary" style="margin-top: 1rem;">
+                            <i class="fas fa-route"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="faq-section">
+            <div class="container">
+                <h2 class="section-heading">Your Questions, <span class="text-secondary">Answered</span></h2>
+                
+                <div class="accordion-container">
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            How do I prepare for my blood test?
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Preparation depends on the test. For fasting tests (e.g., Lipid Profile, Fasting Sugar), you should fast for 10-12 hours prior. For general tests, normal routine is fine. Specific instructions will be provided upon booking.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            Is home collection safe and reliable?
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Yes. Our phlebotomists are medically certified, use single-use, sterile equipment, and follow stringent WHO safety protocols. The sample integrity is maintained via cold-chain logistics back to the lab.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            How will I receive my test reports?
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Reports are digitally signed and sent instantly to your registered email address as soon as they are ready. You can also access them securely anytime via our online patient portal.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            What if I need to cancel or reschedule my appointment?
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>You can easily cancel or reschedule by calling our customer care number (+91 98765 43210) or replying to your WhatsApp confirmation message. Please notify us at least 2 hours prior to the scheduled time.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#home" class="footer-logo">
+                        <i class="fas fa-flask" style="color: var(--color-secondary);"></i>TechnicalLab
+                    </a>
+                    <p>Advanced, accurate, and accessible diagnostics for a healthier tomorrow.</p>
+                    <div class="social-links" style="margin-top: 1.5rem;">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Our Commitment</a></li>
+                        <li><a href="#services">Test Catalog</a></li>
+                        <li><a href="#booking">Book Now</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Popular Tests</h4>
+                    <ul>
+                        <li><a href="#services">Full Body Packages</a></li>
+                        <li><a href="#services">Thyroid Panel</a></li>
+                        <li><a href="#services">Diabetic Screening</a></li>
+                        <li><a href="#services">Vitamin Deficiency</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Get In Touch</h4>
+                    <p><i class="fas fa-map-marker-alt" style="color: var(--color-primary);"></i> Tech Park, Koregaon Road, Pune - 411001</p>
+                    <p><i class="fas fa-phone-alt" style="color: var(--color-primary);"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope" style="color: var(--color-primary);"></i> support@technicallab.in</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                &copy; 2025 Technical Lab. NABL Accredited | Designed for better health.
+            </div>
+        </div>
+    </footer>
+    
+    <a href="https://wa.me/919876543210" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const header = document.getElementById('header');
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu a');
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            const bookTestBtns = document.querySelectorAll('.book-test-btn');
+            const bookingForm = document.getElementById('booking-form');
+            const dateInput = document.getElementById('preferred-date');
+
+            // --- Sticky Header & Scroll Effect ---
+            window.addEventListener('scroll', () => {
+                header.classList.toggle('header-scrolled', window.scrollY > 50);
+            });
+
+            // --- Mobile Navigation Toggle ---
+            const toggleMobileMenu = () => {
+                mobileMenu.classList.toggle('open');
+                const icon = hamburgerBtn.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            };
+
+            hamburgerBtn.addEventListener('click', toggleMobileMenu);
+            
+            // --- Smooth Scrolling & Menu Close ---
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const targetId = link.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+
+                    if (targetElement) {
+                        e.preventDefault();
+                        window.scrollTo({
+                            top: targetElement.offsetTop - (header.offsetHeight), 
+                            behavior: 'smooth'
+                        });
+                        if(mobileMenu.classList.contains('open')) {
+                            toggleMobileMenu();
+                        }
+                    }
+                });
+            });
+
+            // --- Services/Tests Tab Functionality ---
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+
+                    btn.classList.add('active');
+                    const tabId = btn.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+
+            // --- FAQ Accordion Functionality ---
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const item = header.parentElement;
+                    const content = header.nextElementSibling;
+                    const isOpen = item.classList.contains('open');
+
+                    document.querySelectorAll('.accordion-item.open').forEach(openItem => {
+                        if (openItem !== item) {
+                            openItem.classList.remove('open');
+                            openItem.querySelector('.accordion-content').style.maxHeight = 0;
+                        }
+                    });
+
+                    if (isOpen) {
+                        item.classList.remove('open');
+                        content.style.maxHeight = 0;
+                    } else {
+                        item.classList.add('open');
+                        content.style.maxHeight = content.scrollHeight + 'px'; 
+                    }
+                });
+            });
+
+            // --- Date Picker Minimum Date ---
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            dateInput.min = `${year}-${month}-${day}`;
+            
+            // --- Form Auto-population from Test Cards ---
+            bookTestBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const testName = btn.getAttribute('data-test');
+                    const testSelection = document.getElementById('test-selection');
+                    
+                    let optionFound = false;
+                    for (let i = 0; i < testSelection.options.length; i++) {
+                        if (testSelection.options[i].value === testName) {
+                            testSelection.value = testName;
+                            optionFound = true;
+                            break;
+                        }
+                    }
+                    if (!optionFound) {
+                        testSelection.value = 'Other/Custom Test';
+                    }
+                    
+                    const bookingSection = document.getElementById('booking');
+                    window.scrollTo({
+                        top: bookingSection.offsetTop - (header.offsetHeight + 20),
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // --- Form Validation and WhatsApp Integration ---
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+                const formElements = bookingForm.querySelectorAll('[required]');
+                
+                formElements.forEach(element => {
+                    const error = element.parentElement.querySelector('.form-validation-error');
+                    let elementValid = true;
+
+                    if (!element.value.trim()) {
+                        elementValid = false;
+                    }
+                    if (element.id === 'phone-number' && !/^\d{10}$/.test(element.value.trim())) {
+                        elementValid = false;
+                    }
+                    if (element.id === 'preferred-date') {
+                        const selectedDate = new Date(element.value);
+                        const minDate = new Date(dateInput.min);
+                        if (selectedDate < minDate) {
+                            elementValid = false;
+                        }
+                    }
+
+                    if (elementValid) {
+                        element.style.borderColor = '#555555';
+                        if (error) error.style.display = 'none';
+                    } else {
+                        element.style.borderColor = '#ef4444'; 
+                        if (error) error.style.display = 'block';
+                        isValid = false;
+                    }
+                });
+
+                if (isValid) {
+                    const data = {
+                        test: document.getElementById('test-selection').value,
+                        name: document.getElementById('full-name').value,
+                        phone: document.getElementById('phone-number').value,
+                        date: document.getElementById('preferred-date').value,
+                        time: document.getElementById('preferred-time').value,
+                        address: document.getElementById('address').value
+                    };
+
+                    const whatsappMessage = encodeURIComponent(
+                        `*Technical Lab Booking Request - Dark Mode UI*\n\n` +
+                        `*Name:* ${data.name}\n` +
+                        `*Test:* ${data.test}\n` +
+                        `*Date:* ${data.date}\n` +
+                        `*Time:* ${data.time}\n` +
+                        `*Address:* ${data.address}\n\n` +
+                        `Please confirm my home collection slot. (Sent via Dark Mode Website)`
+                    );
+
+                    const whatsappURL = `https://wa.me/919876543210?text=${whatsappMessage}`;
+                    
+                    window.open(whatsappURL, '_blank');
+                    
+                    alert("Booking details sent! Please check WhatsApp to confirm your appointment.");
+                } else {
+                    alert("Please correct the highlighted errors in the form.");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
